@@ -1,0 +1,149 @@
+// src/styles/card.scss
+// Card component styles (gallery items)
+@use "./variables" as *;
+
+
+@keyframes pulse { 0% { opacity: .6; } 50% { opacity: 1; } 100% { opacity: .6; } }
+
+
+.card {
+position: relative;
+display: inline-block; // critical for CSS columns masonry
+width: 100%;
+border-radius: $radius;
+background: #000000;
+overflow: hidden;
+transform: scale(1);
+transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+box-shadow: 0 0 10px rgba(0, 0, 0, 1);
+}
+
+
+
+.card__button { display: block; width: 100%; background: none; border: none; padding: 0; cursor: pointer; outline-offset: 3px; }
+
+
+// Show whole image, no crop/stretch
+.card__image { width: 100%; height: auto; display: block; object-fit: contain; }
+.card__placeholder { width: 100%; height: 240px; background: #f1f5f9; animation: pulse 1.2s infinite; }
+
+
+// Hover affordance
+.card:hover { cursor: pointer;  transform: scale(1.05); box-shadow: 0 0 10px rgba(255, 255, 255, 1);}
+
+.card__heart {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  border-radius: 50%;
+  backdrop-filter: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &::before {
+    content: "♡";
+    font-family: "Arial Unicode MS", "Segoe UI Symbol", sans-serif;
+    font-weight: 10; // may have subtle effect on some fonts
+    font-size: 30px;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+  &:hover::before {
+    color: #fffb00;
+  }
+
+  &.card__heart--active::before {
+    content: "❤";   // filled heart
+    color: #e63946;
+    text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.9);
+    transform: scale(0.8);
+  }
+}
+
+.card__titleBadge {
+position: absolute; top: 8px; right: 10px; padding: 4px 8px; font-size: 13px; color: rgba(255,255,255,0.65); font-weight: bold; text-shadow: rgba(0, 0, 0, 0.632) 0px 0px 3px;
+background: rgba(0, 0, 0, 0.0); border-radius: 8px; opacity: 0; transition: opacity .2s ease;
+}
+
+.card:hover .card__titleBadge { opacity: 1; }
+
+// Actions menu
+.card__menu {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  color: #ffffff; // make inner symbols white
+}
+
+.card__menuBtn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: #ffffff;
+  background: transparent; // no background
+  border: none;            // no border
+  box-shadow: none;        // remove any residual shadow
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.2s ease;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.6);        // optional hover color to match heart
+    transform: scale(1.15);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.card__menuPanel {
+  position: absolute;
+  right: -5px;
+  bottom: 20px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  padding: 6px;
+  display: none;            // hidden by default
+}
+
+.card__menu--open .card__menuPanel {
+  display: block;           // visible only when menu is toggled
+}
+
+.card__menuDownload {
+  display: none;            // hidden by default
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-size: 20px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.card__menu--open .card__menuDownload {
+  display: grid;            // show when menu is open
+}
+
+.card__menuDownload:hover {
+  color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.15);
+}
+
+.card__menuDownload:active {
+  transform: scale(0.95);
+}

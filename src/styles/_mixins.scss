@@ -1,0 +1,6 @@
+// src/styles/_mixins.scss
+// Handy mixins
+@mixin focus-ring {
+outline: 2px solid rgba(59,130,246,.6);
+outline-offset: 2px;
+}

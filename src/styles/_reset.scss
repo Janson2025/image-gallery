@@ -1,0 +1,5 @@
+// src/styles/_reset.scss
+// Tiny reset to keep defaults sane without nuking everything
+* { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+img, svg, video, canvas { display: block; max-width: 100%; }
+button { font: inherit; }

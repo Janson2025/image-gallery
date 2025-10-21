@@ -1,0 +1,52 @@
+@use "./variables" as *; @use "./mixins" as *; @use "./reset"; @use "./card";
+
+*{box-sizing:border-box;} html,body,#root{height:100%;} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:#f8fafc;color:$text;}
+
+.container{max-width:1120px;margin:0 auto;padding:16px;&.app-shell{height:100vh;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:8px;}}
+
+.header{position:sticky;top:0;z-index:10;margin-bottom:0;background:#f8fafc;h1{margin:0 0 6px;font-size:24px;}.muted{color:$muted;font-size:14px;}}
+
+/* Toolbar grid remains: title | search | categories (1fr) | columns */
+.toolbar{position:sticky;top:16px;z-index:9;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:10px;padding:8px 12px;border-radius:$radius;background:$panel;border:1px solid $border;margin-bottom:0;@media(min-width:768px){gap:12px;padding:12px;}}
+.toolbar__title{margin:0;font-size:18px;font-weight:700;white-space:nowrap;}
+
+/* Search: collapses to just the 32px icon when not active */
+.toolbar__searchWrap{min-width:0;display:grid;grid-template-columns:32px 0fr;align-items:center;transition:grid-template-columns .18s ease;&.is-active{grid-template-columns:32px 1fr;}@media(min-width:640px){grid-template-columns:32px 200px;}}
+.toolbar__searchIcon{width:32px;height:32px;display:grid;place-items:center;border:none;background:transparent;cursor:pointer;color:#000;/* SVG uses currentColor */}
+
+/* Input fully collapses; no space reserved when not active */
+.toolbar__searchInput{min-width:0;width:100%;padding:8px 10px;margin-left:6px;border:1px solid $border;border-radius:10px;outline:none;font-size:14px;@at-root .toolbar__searchWrap:not(.is-active) &{width:0;padding:0;border-color:transparent;color:transparent;caret-color:transparent;background-color:transparent;}}
+@media(min-width:640px){.toolbar__searchInput{width:200px;padding:10px 12px;border-color:$border;color:inherit;caret-color:auto;background-color:#fff;}}
+
+/* Categories: takes remaining space, horizontally scrollable */
+.toolbar__tagsScroll{min-width:0;display:flex;align-items:center;gap:8px;overflow:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.toolbar__tagsScroll::-webkit-scrollbar{display:none;}
+.tag{border:1px solid $border;background:#fff;padding:6px 10px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer;}
+.tag--active{background:#111;color:#fff;}
+@media(max-width:360px){ .toolbar__title{font-size:16px;} }
+
+/* Columns button (unchanged) */
+.toolbar__colsBtn{width:36px;height:36px;margin-left:8px;border:1px solid $border;background:#fff;border-radius:8px;display:grid;place-items:center;cursor:pointer;font-size:16px;user-select:none;}
+
+/* Ensure actions align to the right */
+.toolbar__actions { display: inline-flex; gap: 8px; align-items: center; }
+
+/* Green + button */
+.btn--green { background: #18a957; color: #fff; }
+.btn--green:hover { filter: brightness(0.95); }
+
+/* Optional: size parity with cols button */
+.toolbar__addBtn { min-width: 36px; height: 36px; border-radius: 6px; font-weight: 700; }
+
+.gallery-viewport{min-height:0;overflow:auto;padding:15px;scrollbar-width:none;-ms-overflow-style:none;} .gallery-viewport::-webkit-scrollbar{display:none;}
+
+.gallery{display:block;}
+.gallery__columns{display:grid;gap:12px;grid-template-columns:1fr;@media(min-width:520px){grid-template-columns:1fr 1fr;}@media(min-width:820px){grid-template-columns:1fr 1fr 1fr;}@media(min-width:1160px){grid-template-columns:1fr 1fr 1fr 1fr;}}
+.gallery--userCols .gallery__columns{grid-template-columns:repeat(var(--cols),1fr);}
+.gallery__col>.card{width:100%;}
+.card{display:inline-block;width:100%;margin:0 0 12px;}
+
+.btn{border:1px solid $border;background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;&:disabled{opacity:.5;cursor:default;}}
+.pagination{margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px;}
+.pagination__status{font-size:14px;}
+.footer{margin-top:0;padding-top:16px;border-top:1px solid $border;font-size:12px;color:$muted;}
